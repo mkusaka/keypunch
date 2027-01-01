@@ -63,9 +63,9 @@ struct SparkleUpdaterTests {
         #expect(BuildInfo.version == marketingVersion)
     }
 
-    @Test func infoPlistContainsPublicEDKey() {
+    @Test func infoPlistContainsPublicEDKey() throws {
         let publicKey = Bundle.main.object(forInfoDictionaryKey: "SUPublicEDKey") as? String
-        #expect(publicKey != nil && !publicKey!.isEmpty, "SUPublicEDKey should be present and non-empty")
+        #expect(try publicKey != nil && !#require(publicKey?.isEmpty), "SUPublicEDKey should be present and non-empty")
     }
 
     @Test func sparkleBuildVersionUsesMajorMinorPatchFormula() throws {
