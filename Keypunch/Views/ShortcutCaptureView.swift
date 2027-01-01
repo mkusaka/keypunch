@@ -47,8 +47,7 @@ final class ShortcutCaptureView: NSView {
     }
 
     private func handle(_ event: NSEvent) -> NSEvent? {
-        guard !didComplete, isCaptureActive else { return event }
-        guard window?.isKeyWindow == true else { return event }
+        guard !didComplete, isCaptureActive, window?.isKeyWindow == true else { return event }
         if let eventWindow = event.window, eventWindow != window {
             return event
         }
